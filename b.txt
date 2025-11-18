@@ -1,0 +1,17 @@
+2) Insert at least 5 documents
+owners
+db.owners.insertMany([{owner_id:"O1", name:"Mr.Patil"}, {owner_id:"O2", name:"Ms.Sharma"}, {owner_id:"O3", name:"Mr.Rao"}, {owner_id:"O4", name:"Mrs.Desai"}, {owner_id:"O5", name:"Mr.Kulkarni"}])
+properties
+db.properties.insertMany([{property_id:"P1", owner_id:"O1", area:"Baner", city:"Pune", rate:95000}, {property_id:"P2", owner_id:"O1", area:"Wadgaon", city:"Pune", rate:65000}, {property_id:"P3", owner_id:"O2", area:"Satpur", city:"Nashik", rate:120000}, {property_id:"P4", owner_id:"O5", area:"Nashik Road", city:"Nashik", rate:95000}, {property_id:"P5", owner_id:"O5", area:"Deolali", city:"Nashik", rate:70000}])
+
+a) Display area-wise property details
+db.properties.find().sort({area:1})
+
+b) Property owned by 'Mr. Patil' with minimum rate
+db.properties.find({owner_id:"O1"}).sort({rate:1}).limit(1)
+
+c) Owner whose property is at "Nashik"
+db.properties.find({city:"Nashik"})
+
+d) Area of property whose rate < 100000
+db.properties.find({rate:{$lt:100000}}, {area:1, _id:0})
